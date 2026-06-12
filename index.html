@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>黒毛和牛焼肉 白か黒｜西新宿・接待や会食に。A5黒毛和牛と究極の黒糖タレ</title>
+<meta name="description" content="西新宿駅徒歩圏の黒毛和牛焼肉「白か黒」。塩で食すか、黒糖タレで食すか。最高級A5ランク黒毛和牛の生タン塩と幸せのサーロインを、接待・会食・ご宴会に。WEB予約受付中、英語対応可。">
+<meta property="og:title" content="黒毛和牛焼肉 白か黒｜西新宿">
+<meta property="og:description" content="塩で食すか、黒糖タレで食すか。最高級A5ランク黒毛和牛。接待・会食・ご宴会に。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "黒毛和牛焼肉 白か黒",
+  "servesCuisine": "焼肉",
+  "telephone": "+81-3-6908-7565",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "西新宿8丁目6−2 野島ビル 1F",
+    "addressLocality": "新宿区",
+    "addressRegion": "東京都",
+    "addressCountry": "JP"
+  },
+  "openingHoursSpecification": [
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "17:00", "closes": "23:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday"], "opens": "17:00", "closes": "22:00"}
+  ]
+}
+</script>
+<style>
+:root{
+  --kuro:#0c0b09;
+  --kuro2:#15130f;
+  --shiro:#f7f4ec;
+  --shiro2:#efeadd;
+  --gold:#c9a35c;
+  --gold-d:#a37e3b;
+  --gold-l:#e8cd92;
+  --gold-grad:linear-gradient(135deg,#a37e3b 0%,#e8cd92 45%,#c9a35c 60%,#8f6c2e 100%);
+  --ink:#1a1812;
+  --gray:#8d877c;
+  --serif:"Shippori Mincho",serif;
+  --sans:"Noto Sans JP",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--kuro);color:var(--shiro);font-family:var(--sans);font-weight:300;line-height:1.9;letter-spacing:.05em;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.rv.on{opacity:1;transform:none}
+
+/* ================= header ================= */
+header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+/* 白い面の上では黒く、黒い面の上では白く反転する */
+.blend{mix-blend-mode:difference;color:#fff}
+header.scrolled{background:rgba(12,11,9,.93);backdrop-filter:blur(10px);border-bottom-color:rgba(201,163,92,.3)}
+header.scrolled .blend{mix-blend-mode:normal}
+.brand{font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.14em;line-height:1.3}
+.brand small{display:block;font-size:9px;letter-spacing:.3em;font-weight:500;opacity:.75}
+.h-actions{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:500;letter-spacing:.12em;padding:9px 18px;border:1px solid var(--gold);color:var(--gold-l);transition:.3s;white-space:nowrap;cursor:pointer;background:transparent}
+.btn:hover{background:rgba(201,163,92,.18)}
+.btn.fill{background:var(--gold-grad);color:#1a1408;border:none;font-weight:700}
+.btn.fill:hover{filter:brightness(1.08)}
+nav.gnav{display:flex;gap:24px;font-size:12.5px;letter-spacing:.15em}
+nav.gnav a{position:relative;padding:4px 0}
+nav.gnav a::after{content:"";position:absolute;bottom:0;left:0;width:0;height:1px;background:currentColor;transition:width .3s}
+nav.gnav a:hover::after{width:100%}
+
+/* hamburger */
+.menu-btn{width:42px;height:42px;display:none;flex-direction:column;justify-content:center;align-items:center;gap:6px;cursor:pointer;border:1px solid var(--gold);background:rgba(12,11,9,.6);z-index:130;position:relative;color:var(--gold-l)}
+.menu-btn span{display:block;width:17px;height:1px;background:currentColor;transition:.35s}
+body.menu-open .menu-btn span{background:#fff}
+body.menu-open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+body.menu-open .menu-btn span:nth-child(2){opacity:0}
+body.menu-open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* drawer ― 白か黒の二分割 */
+.drawer{position:fixed;inset:0;z-index:120;display:flex;opacity:0;pointer-events:none;transition:opacity .4s}
+body.menu-open .drawer{opacity:1;pointer-events:auto}
+.drawer .dz{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:40px 10px}
+.drawer .dz.w{background:var(--shiro);color:var(--ink)}
+.drawer .dz.k{background:var(--kuro);color:var(--shiro)}
+.drawer a{font-family:var(--serif);font-size:17px;letter-spacing:.25em;padding:10px;text-align:center}
+.drawer a small{display:block;font-family:var(--sans);font-size:8.5px;letter-spacing:.4em;color:var(--gold-d)}
+.drawer .dz.k a small{color:var(--gold)}
+.drawer .d-tel{margin-top:18px;font-size:12px;letter-spacing:.12em;border:1px solid var(--gold);padding:11px 24px;color:inherit}
+
+/* ================= hero ― 白か黒スプリット ================= */
+.hero{position:relative;height:100svh;display:flex;overflow:hidden}
+.half{position:relative;flex:1;display:flex;align-items:center;justify-content:center;transition:flex 1s cubic-bezier(.22,1,.36,1);overflow:hidden;cursor:pointer}
+.half:hover{flex:1.45}
+.half.shiro-side{background:var(--shiro);color:var(--ink)}
+.half.kuro-side{background:var(--kuro);color:var(--shiro)}
+.half .ph{position:absolute;inset:0;opacity:0;transition:opacity 1s}
+.half .ph img{width:100%;height:100%;object-fit:cover}
+.half.shiro-side .ph img{filter:brightness(1.06)}
+.half.kuro-side .ph img{filter:brightness(.5)}
+.half:hover .ph{opacity:.35}
+.half .inner{position:relative;z-index:2;text-align:center;padding:20px}
+.half .moji{font-family:var(--serif);font-weight:800;font-size:clamp(90px,17vw,210px);line-height:1;letter-spacing:0}
+.half .yomi{font-size:10px;letter-spacing:.5em;margin-top:14px;opacity:.65}
+.half .aji{font-family:var(--serif);font-size:clamp(13px,1.6vw,17px);letter-spacing:.25em;margin-top:26px;font-weight:600}
+.half .aji b{color:var(--gold-d);font-weight:700}
+.half.kuro-side .aji b{color:var(--gold-l)}
+.half .dish-name{font-size:11px;letter-spacing:.2em;margin-top:8px;opacity:.7}
+/* 中央の「か」 */
+.ka{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:10;width:86px;height:86px;border-radius:50%;background:var(--gold-grad);color:#1a1408;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:34px;font-weight:800;box-shadow:0 10px 40px rgba(0,0,0,.45);pointer-events:none}
+/* 境界線 */
+.hero::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:linear-gradient(transparent,var(--gold) 30%,var(--gold) 70%,transparent);z-index:5;pointer-events:none}
+.hero-foot{position:absolute;bottom:0;left:0;right:0;z-index:11;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 24px 36px;pointer-events:none}
+.hero-foot .copy{font-size:11.5px;letter-spacing:.3em;color:#fff;mix-blend-mode:difference;text-align:center}
+.hero-foot .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;pointer-events:auto}
+.hero-foot .btn{backdrop-filter:blur(4px)}
+.hero-foot .btn:not(.fill){background:rgba(12,11,9,.35);border-color:var(--gold);color:var(--gold-l)}
+
+/* ================= 共通セクション ================= */
+section{padding:84px 24px;position:relative}
+.sec-head{text-align:center;margin-bottom:46px}
+.sec-head .en{font-size:10px;letter-spacing:.5em;color:var(--gold-d);font-weight:500}
+.sec-head h2{font-family:var(--serif);font-size:clamp(24px,6vw,34px);font-weight:700;letter-spacing:.18em;margin-top:8px}
+.sec-head h2::after{content:"";display:block;width:42px;height:1px;background:var(--gold-grad);margin:18px auto 0}
+.lead{font-size:13.5px;text-align:center;max-width:600px;margin:0 auto}
+/* 白セクション/黒セクション */
+.sec-w{background:var(--shiro);color:var(--ink)}
+.sec-w .lead{color:#56503f}
+.sec-k{background:var(--kuro);color:var(--shiro)}
+.sec-k .lead{color:#cfc8ba}
+.sec-k .sec-head .en{color:var(--gold)}
+
+/* ===== concept ===== */
+.concept p.big{font-family:var(--serif);font-size:clamp(19px,4vw,26px);font-weight:700;letter-spacing:.22em;text-align:center;line-height:2.3}
+.concept p.big b{background:var(--ink);color:var(--shiro);padding:2px 14px}
+.concept p.big i{font-style:normal;border:1px solid var(--ink);padding:2px 14px}
+.concept .lead{margin-top:26px}
+
+/* ===== 白か黒・二大名物の対決レイアウト ===== */
+.vs{display:flex;flex-direction:column}
+.vs-side{padding:70px 24px;position:relative;overflow:hidden}
+.vs-side.w{background:var(--shiro);color:var(--ink)}
+.vs-side.k{background:var(--kuro);color:var(--shiro)}
+.vs-side .tag{font-family:var(--serif);font-size:clamp(46px,9vw,84px);font-weight:800;line-height:1;opacity:.08;position:absolute;top:18px;right:18px;letter-spacing:0}
+.vs-inner{max-width:480px;margin:0 auto}
+.vs-side .lbl{font-size:10px;letter-spacing:.5em;color:var(--gold-d);font-weight:500}
+.vs-side.k .lbl{color:var(--gold)}
+.vs-side h3{font-family:var(--serif);font-size:clamp(22px,5vw,30px);font-weight:700;letter-spacing:.14em;margin-top:8px}
+.vs-side h3 small{display:block;font-family:var(--sans);font-size:11px;font-weight:300;letter-spacing:.2em;margin-top:6px;opacity:.65}
+.vs-side .ph{margin:24px 0 20px;overflow:hidden}
+.vs-side .ph img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .9s}
+.vs-side .ph:hover img{transform:scale(1.06)}
+.vs-side p.desc{font-size:13px;line-height:2.1}
+.vs-side.w p.desc{color:#56503f}
+.vs-side.k p.desc{color:#cfc8ba}
+/* 中央のVSバッジ */
+.vs-ka{position:absolute;left:50%;transform:translate(-50%,-50%);z-index:5;width:72px;height:72px;border-radius:50%;background:var(--gold-grad);color:#1a1408;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--serif);font-weight:800;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.vs-ka span{font-size:24px;line-height:1.1}
+.vs-ka small{font-size:7px;letter-spacing:.2em;font-family:var(--sans);font-weight:700}
+.vs-wrap{position:relative}
+
+/* ===== こだわり(黒) ===== */
+.about-grid{max-width:1000px;margin:42px auto 0;display:grid;gap:36px}
+.about .ph img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.about .txt h3{font-family:var(--serif);font-size:20px;color:var(--gold-l);font-weight:700;letter-spacing:.12em;line-height:1.8}
+.about .txt p{margin-top:14px;font-size:13.5px;color:#cfc8ba}
+
+/* ===== course(白) ===== */
+.course-img{margin:0 -24px 42px}
+.course-img img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.plans{max-width:1000px;margin:0 auto}
+.plan{padding:30px 26px;margin-top:18px;position:relative;transition:transform .3s,box-shadow .3s}
+.plan:hover{transform:translateY(-4px)}
+.plan.p-shiro{background:#fff;border:1px solid #ddd5c2;color:var(--ink);box-shadow:0 6px 24px rgba(26,24,18,.07)}
+.plan.p-kuro{background:var(--kuro);color:var(--shiro);border:1px solid var(--gold)}
+.plan.p-kiwami{background:linear-gradient(160deg,#1d1a12,#3a2f17 60%,#1d1a12);color:var(--shiro);border:1px solid var(--gold-l)}
+.plan .tag{position:absolute;top:-11px;left:18px;background:var(--gold-grad);color:#1a1408;font-size:10px;font-weight:700;letter-spacing:.15em;padding:3px 12px}
+.plan h3{font-family:var(--serif);font-size:19px;letter-spacing:.12em;font-weight:700}
+.plan h3 .maru{display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;font-size:13px;margin-right:10px;vertical-align:2px}
+.plan.p-shiro .maru{background:var(--ink);color:var(--shiro)}
+.plan.p-kuro .maru{background:var(--shiro);color:var(--ink)}
+.plan.p-kiwami .maru{background:var(--gold-grad);color:#1a1408}
+.plan .price{font-family:var(--serif);font-size:24px;margin-top:8px;font-weight:600}
+.plan.p-shiro .price{color:var(--gold-d)}
+.plan.p-kuro .price,.plan.p-kiwami .price{color:var(--gold-l)}
+.plan .price small{font-size:11px;font-family:var(--sans);font-weight:300;margin-left:6px;opacity:.7}
+.plan ul{list-style:none;margin-top:12px;font-size:12.5px}
+.plan.p-shiro ul{color:#56503f}
+.plan.p-kuro ul,.plan.p-kiwami ul{color:#cfc8ba}
+.plan li{padding:4px 0 4px 18px;position:relative}
+.plan li::before{content:"―";position:absolute;left:0;color:var(--gold)}
+.plan .p-cta{margin-top:18px;text-align:right}
+.plan .p-cta a{font-size:11px;letter-spacing:.2em;border-bottom:1px solid var(--gold)}
+.plan.p-shiro .p-cta a{color:var(--gold-d)}
+.plan.p-kuro .p-cta a,.plan.p-kiwami .p-cta a{color:var(--gold-l)}
+.note{font-size:11px;margin-top:18px;text-align:center;opacity:.6}
+
+/* ===== space(黒) ===== */
+.space .ph{margin:0 -24px}
+.space .ph img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.space .txt{padding-top:28px;text-align:center}
+.space p{font-size:13.5px;color:#cfc8ba;max-width:580px;margin:0 auto}
+
+/* ===== shop(白) ===== */
+.shop-grid{max-width:1000px;margin:0 auto;display:grid;gap:30px}
+.shop .ph img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.shop .txt h3{font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.12em}
+.shop .txt p{margin-top:12px;font-size:13px;color:#56503f}
+.shop .txt .btn{margin-top:22px;color:var(--gold-d);border-color:var(--gold-d)}
+.shop .txt .btn:hover{background:rgba(163,126,59,.12)}
+
+/* ===== instagram(白か黒スプリット) ===== */
+.insta{background:linear-gradient(180deg,var(--shiro) 50%,var(--kuro) 50%)}
+.insta .sec-head,.insta .lead{mix-blend-mode:difference;color:#fff}
+.insta .sec-head .en{color:#fff;opacity:.7}
+.insta .sec-head h2::after{background:#fff} /* blend下で金が青転びするため白で反転させる */
+.ig-grid{display:grid;grid-template-columns:1fr;gap:22px;max-width:760px;margin:0 auto;justify-items:center}
+.ig-card{width:100%;max-width:380px;background:#fff;border:1px solid rgba(201,163,92,.5);box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.ig-card blockquote.instagram-media{margin:0!important;border:0!important;box-shadow:none!important;min-width:0!important;width:100%!important;max-width:100%!important}
+.ig-card blockquote.instagram-media a{display:block;padding:70px 20px;text-align:center;font-size:12px;color:#6b655c;letter-spacing:.1em;line-height:2.2}
+.ig-card blockquote.instagram-media a::before{content:"";display:block;width:34px;height:34px;margin:0 auto 14px;border:2px solid #c9a35c;border-radius:9px;background:radial-gradient(circle at center,transparent 6px,transparent 7px),#fff;position:relative}
+.ig-card blockquote.instagram-media a::after{content:"VIEW ON INSTAGRAM";display:block;margin-top:10px;font-size:9px;letter-spacing:.3em;color:#c9a35c}
+.insta .follow{display:flex;justify-content:center;margin-top:34px}
+.insta .follow .btn{background:var(--gold-grad);color:#1a1408;border:none;font-weight:700;padding:14px 30px}
+@media(min-width:900px){
+  .insta{background:linear-gradient(90deg,var(--shiro) 50%,var(--kuro) 50%)}
+  .ig-grid{grid-template-columns:1fr 1fr}
+}
+
+/* ===== reserve(黒) ===== */
+.reserve{background:linear-gradient(180deg,var(--kuro),var(--kuro2));text-align:center}
+.reserve .tel{font-family:var(--serif);font-size:clamp(28px,7vw,36px);color:var(--gold-l);letter-spacing:.08em;display:inline-block;margin:8px 0 2px;font-weight:600}
+.reserve .hours{font-size:11.5px;color:var(--gray)}
+.form{max-width:500px;margin:36px auto 0;text-align:left;border:1px solid rgba(201,163,92,.4);padding:30px 24px;background:rgba(12,11,9,.6)}
+.form h3{font-family:var(--serif);text-align:center;font-size:16px;letter-spacing:.2em;color:var(--gold-l);margin-bottom:4px;font-weight:600}
+.form .sub{text-align:center;font-size:11px;color:var(--gray);margin-bottom:20px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.form label{font-size:10.5px;letter-spacing:.15em;color:var(--gold);display:block;margin-bottom:5px}
+.form select,.form input{width:100%;background:var(--kuro);border:1px solid rgba(201,163,92,.45);color:var(--shiro);padding:12px;font-size:13px;font-family:var(--sans);appearance:none;border-radius:0}
+.form select:focus,.form input:focus{outline:1px solid var(--gold)}
+.form .full{grid-column:1/-1}
+.form .submit{width:100%;margin-top:14px;background:var(--gold-grad);border:none;color:#1a1408;font-weight:700;font-size:14px;letter-spacing:.25em;padding:16px;cursor:pointer;font-family:var(--sans);transition:filter .3s}
+.form .submit:hover{filter:brightness(1.08)}
+.form .privacy{font-size:10px;color:var(--gray);text-align:center;margin-top:12px}
+
+/* ===== access(白) ===== */
+.access-grid{max-width:1000px;margin:0 auto}
+.access table{width:100%;border-collapse:collapse;font-size:13px}
+.access th{font-family:var(--serif);color:var(--gold-d);font-weight:600;text-align:left;padding:14px 14px 14px 0;width:92px;letter-spacing:.15em;border-bottom:1px solid #ddd5c2;vertical-align:top;white-space:nowrap}
+.access td{padding:14px 0;border-bottom:1px solid #ddd5c2;color:#3c3729}
+.map{margin-top:30px;border:1px solid #ddd5c2;aspect-ratio:16/10;overflow:hidden;position:relative;background:#fff}
+.map iframe{position:relative;z-index:2;width:100%;height:100%;border:0;filter:grayscale(1) contrast(.95)}
+.map-fallback{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+.map-fallback p{font-size:12px;color:var(--gray);letter-spacing:.1em}
+.map-fallback .btn{color:var(--gold-d);border-color:var(--gold-d)}
+
+/* ===== footer(黒) ===== */
+footer{padding:56px 24px 130px;text-align:center;border-top:1px solid rgba(201,163,92,.3);background:var(--kuro)}
+footer .brand{font-size:19px;margin-bottom:6px}
+footer .addr{font-size:11.5px;color:var(--gray)}
+footer .f-nav{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin:24px auto 0;font-size:11.5px;color:#cfc8ba;max-width:600px}
+footer .f-nav a:hover{color:var(--gold-l)}
+footer .sns{display:flex;gap:22px;justify-content:center;margin:24px 0;font-size:11px;letter-spacing:.2em;color:var(--gold-l)}
+footer .copy{font-size:10px;color:#6b655c;letter-spacing:.1em}
+
+/* sticky cta */
+.sticky-cta{position:fixed;bottom:0;left:0;right:0;z-index:99;display:grid;grid-template-columns:1fr 1.4fr;border-top:1px solid var(--gold);transform:translateY(100%);transition:transform .4s}
+.sticky-cta.show{transform:none}
+.sticky-cta a{padding:16px 8px;text-align:center;font-size:13px;font-weight:700;letter-spacing:.18em}
+.sticky-cta .call{background:var(--kuro2);color:var(--gold-l)}
+.sticky-cta .web{background:var(--gold-grad);color:#1a1408}
+
+/* ================= desktop ================= */
+@media(min-width:900px){
+  header{padding:18px 40px}
+  section{padding:110px 40px}
+  .vs{flex-direction:row}
+  .vs-side{flex:1;padding:100px 50px}
+  .vs-ka{top:50%}
+  .about-grid{grid-template-columns:1.1fr 1fr;align-items:center;gap:56px}
+  .about-grid.rev .ph{order:2}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+  .plan{margin-top:18px}
+  .course-img{margin:0 auto 52px;max-width:1000px}
+  .space .ph{margin:0 auto;max-width:1000px}
+  .shop-grid{grid-template-columns:380px 1fr;align-items:center;gap:56px}
+  .access-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:start}
+  .map{margin-top:0}
+  .sticky-cta{display:none}
+  footer{padding-bottom:56px}
+}
+@media(max-width:899px){
+  nav.gnav{display:none}
+  .h-actions .btn.outline-pc{display:none}
+  .menu-btn{display:flex}
+  .brand{font-size:15px}
+  .brand .loc{display:none}
+  /* ヒーローは上下分割 */
+  .hero{flex-direction:column}
+  .hero::after{top:50%;bottom:auto;left:0;right:0;width:auto;height:1px;background:linear-gradient(90deg,transparent,var(--gold) 30%,var(--gold) 70%,transparent)}
+  .half .aji{margin-top:12px}
+  .half .moji{font-size:clamp(72px,22vw,110px)}
+  .hero-foot{display:none} /* モバイルは下部固定CTAに一本化 */
+  .vs-ka{top:50%}
+  .drawer{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <a class="brand blend" href="#top">黒毛和牛焼肉 白か黒<small>SHIRO KA KURO<span class="loc"> — NISHI-SHINJUKU</span></small></a>
+  <nav class="gnav blend">
+    <a href="#concept">白か黒とは</a>
+    <a href="#menu">二大名物</a>
+    <a href="#course">コース料理</a>
+    <a href="#space">空間</a>
+    <a href="#shop">お取り寄せ</a>
+    <a href="#access">アクセス</a>
+  </nav>
+  <div class="h-actions">
+    <a class="btn outline-pc" href="tel:0369087565">☎ 03-6908-7565</a>
+    <a class="btn fill" href="#reserve">WEB予約</a>
+    <button class="menu-btn" id="menuBtn" aria-label="メニュー"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <div class="dz w">
+    <a href="#concept">白か黒とは<small>CONCEPT</small></a>
+    <a href="#menu">二大名物<small>SPECIALITY</small></a>
+    <a href="#course">コース料理<small>COURSE</small></a>
+  </div>
+  <div class="dz k">
+    <a href="#space">空間<small>SPACE</small></a>
+    <a href="#shop">お取り寄せ<small>ONLINE SHOP</small></a>
+    <a href="#access">アクセス<small>ACCESS</small></a>
+    <a class="d-tel" href="#reserve">ご予約はこちら</a>
+  </div>
+</div>
+
+<!-- ============ HERO：白か黒、真っ二つ ============ -->
+<div class="hero" id="top">
+  <a class="half shiro-side" href="#menu">
+    <div class="ph"><img src="img/menu_img_02-1.png" alt="生タン塩"></div>
+    <div class="inner">
+      <div class="moji">白</div>
+      <p class="yomi">SHIRO — SHIO</p>
+      <p class="aji"><b>塩</b>で、研ぎ澄ます。</p>
+      <p class="dish-name">名物 生タン塩</p>
+    </div>
+  </a>
+  <a class="half kuro-side" href="#menu">
+    <div class="ph"><img src="img/top_img_05.png" alt="幸せのサーロイン"></div>
+    <div class="inner">
+      <div class="moji">黒</div>
+      <p class="yomi">KURO — KOKUTO DARE</p>
+      <p class="aji"><b>黒糖タレ</b>で、包み込む。</p>
+      <p class="dish-name">幸せのサーロイン</p>
+    </div>
+  </a>
+  <div class="ka">か</div>
+  <div class="hero-foot">
+    <p class="copy">最高級A5ランク黒毛和牛 ― あなたは、どちらで食すか。</p>
+    <div class="cta">
+      <a class="btn fill" href="#reserve">WEB予約はこちら</a>
+      <a class="btn" href="tel:0369087565">☎ 03-6908-7565</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CONCEPT（白） ============ -->
+<section class="sec-w concept" id="concept">
+  <div class="sec-head rv">
+    <p class="en">CONCEPT</p>
+    <h2>すべては、白か黒。</h2>
+  </div>
+  <p class="big rv"><i>塩</i> で食すか、<b>黒糖タレ</b> で食すか。</p>
+  <p class="lead rv">店名の由来は、味の選択。研ぎ澄ました塩か、コクで包む究極の黒糖タレか。<br>最高級A5ランク黒毛和牛を、部位ごとにもっとも旨い「答え」でお出しします。<br>正解はありません。あるのは、あなたの好みだけ。</p>
+</section>
+
+<!-- ============ 二大名物：白 vs 黒（分割） ============ -->
+<div class="vs-wrap" id="menu">
+  <div class="vs">
+    <div class="vs-side w rv">
+      <div class="tag">白</div>
+      <div class="vs-inner">
+        <p class="lbl">SPECIALITY ― 壱</p>
+        <h3>生タン塩<small>一頭からわずか。希少部位を塩で。</small></h3>
+        <div class="ph"><img src="img/menu_img_02-1.png" alt="生タン塩"></div>
+        <p class="desc">厚切りの生タンを、塩だけで。歯を押し返す弾力と、噛むほどに溢れる旨み。余計なものを足さない「白」の答えです。</p>
+      </div>
+    </div>
+    <div class="vs-side k rv">
+      <div class="tag">黒</div>
+      <div class="vs-inner">
+        <p class="lbl">SPECIALITY ― 弐</p>
+        <h3>幸せのサーロイン<small>A5サーロインを、黒糖タレと卵黄で。</small></h3>
+        <div class="ph"><img src="img/top_img_05.png" alt="幸せのサーロイン"></div>
+        <p class="desc">炙ったA5サーロインを黒糖タレにくぐらせ、新鮮な卵黄へ。コクがコクを呼ぶ、「黒」の真骨頂。当店いちばんの幸せです。</p>
+      </div>
+    </div>
+  </div>
+  <div class="vs-ka"><span>か</span><small>DOCCHI?</small></div>
+</div>
+
+<!-- ============ こだわり（黒） ============ -->
+<section class="sec-k about" id="about">
+  <div class="sec-head rv">
+    <p class="en">ABOUT</p>
+    <h2>白か黒のこだわり</h2>
+  </div>
+  <div class="about-grid rv">
+    <div class="ph"><img src="img/menu_img_03-1.png" alt="A5ランク黒毛和牛"></div>
+    <div class="txt">
+      <h3>最高級A5ランクの黒毛和牛を、<br>もっとも旨い瞬間に。</h3>
+      <p>仕入れるのは、目利きが選び抜いたA5ランクの黒毛和牛のみ。部位ごとの個性を見極め、厚み・切り付け・温度まで計算して提供します。</p>
+    </div>
+  </div>
+  <div class="about-grid rev rv">
+    <div class="ph"><img src="img/top_img_04-1200x360.png" alt="炭火で炙る" style="aspect-ratio:3/2;object-fit:cover"></div>
+    <div class="txt">
+      <h3>究極の「黒糖タレ」。</h3>
+      <p>コクのある甘みと、切れのある後味。肉の旨みを最大限に引き出すために辿り着いた、当店だけの黒糖タレ。「黒」の名を背負う、この一杯にすべてを懸けています。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ コース（白） ============ -->
+<section class="sec-w course" id="course">
+  <div class="sec-head rv">
+    <p class="en">COURSE</p>
+    <h2>接待・ご宴会コース</h2>
+  </div>
+  <div class="course-img rv"><img src="img/menu_img_06.png" alt="コース料理"></div>
+  <p class="lead rv">大切なお客様をもてなす席に。名物を網羅した、失敗しないコースをご用意しています。<br>コースもまた、白か黒か。</p>
+  <div class="plans">
+    <div class="plan p-shiro rv">
+      <h3><span class="maru">白</span>白コース</h3>
+      <p class="price">¥8,800<small>税込 / お一人様</small></p>
+      <ul><li>名物 生タン塩</li><li>本日の赤身三種盛り</li><li>季節の一品・〆・甘味</li></ul>
+      <p class="p-cta"><a href="#reserve">このコースで予約 →</a></p>
+    </div>
+    <div class="plan p-kuro rv">
+      <span class="tag">接待に人気 No.1</span>
+      <h3><span class="maru">黒</span>黒コース</h3>
+      <p class="price">¥12,000<small>税込 / お一人様</small></p>
+      <ul><li>二大名物を含む全9品</li><li>幸せのサーロイン</li><li>A5希少部位の盛り合わせ</li></ul>
+      <p class="p-cta"><a href="#reserve">このコースで予約 →</a></p>
+    </div>
+    <div class="plan p-kiwami rv">
+      <h3><span class="maru">極</span>白か黒 極コース</h3>
+      <p class="price">¥16,500<small>税込 / お一人様</small></p>
+      <ul><li>その日最良の部位でおまかせ</li><li>二大名物・特選盛り</li><li>乾杯スパークリング付</li></ul>
+      <p class="p-cta"><a href="#reserve">このコースで予約 →</a></p>
+    </div>
+  </div>
+  <p class="note rv">※コース内容・価格は仮のものです（実制作時に正式版へ差し替え）。＋2,000円で飲み放題の追加なども想定。</p>
+</section>
+
+<!-- ============ 空間（黒） ============ -->
+<section class="sec-k space" id="space">
+  <div class="sec-head rv">
+    <p class="en">SPACE</p>
+    <h2>空間</h2>
+  </div>
+  <div class="ph rv"><img src="img/9b06d82455618f69c8d6098fc5a80b39.jpg" alt="店内カウンター席"></div>
+  <div class="txt rv">
+    <p>焼き手の所作まで愉しめるカウンター、落ち着いたテーブル席。おひとり様の贅沢から、大切な接待まで。</p>
+  </div>
+</section>
+
+<!-- ============ お取り寄せ（白） ============ -->
+<section class="sec-w shop" id="shop">
+  <div class="sec-head rv">
+    <p class="en">ONLINE SHOP</p>
+    <h2>白か黒の味を、ご自宅でも</h2>
+  </div>
+  <div class="shop-grid rv">
+    <div class="ph"><img src="img/c22187af2954a9ca916dbeba24f5b80b.jpg" alt="幸せの牛タンカレー"></div>
+    <div class="txt">
+      <h3>幸せの牛タンカレー</h3>
+      <p>名物の牛タンをごろりと贅沢に使ったレトルトカレー。店の味をそのままパックしました。贈り物にも選ばれています。</p>
+      <a class="btn" href="#">オンラインショップへ →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Instagram（白か黒スプリット） ============ -->
+<section class="insta" id="instagram">
+  <div class="sec-head rv">
+    <p class="en">INSTAGRAM</p>
+    <h2>白か黒の、いま。</h2>
+  </div>
+  <p class="lead rv">本日の希少部位やお知らせは、Instagramでいち早く。</p>
+  <div class="ig-grid rv" style="margin-top:44px">
+    <div class="ig-card">
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/shirokuro1129/reel/DTwzmAZk54S/" data-instgrm-version="14">
+        <a href="https://www.instagram.com/shirokuro1129/reel/DTwzmAZk54S/" target="_blank" rel="noopener">この投稿をInstagramで見る<br>＠shirokuro1129</a>
+      </blockquote>
+    </div>
+    <div class="ig-card">
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/shirokuro1129/p/DTM2oGCkzV0/" data-instgrm-version="14">
+        <a href="https://www.instagram.com/shirokuro1129/p/DTM2oGCkzV0/" target="_blank" rel="noopener">この投稿をInstagramで見る<br>＠shirokuro1129</a>
+      </blockquote>
+    </div>
+  </div>
+  <div class="follow rv">
+    <a class="btn" href="https://www.instagram.com/shirokuro1129/" target="_blank" rel="noopener">@shirokuro1129 をフォロー</a>
+  </div>
+</section>
+
+<!-- ============ 予約（黒） ============ -->
+<section class="reserve sec-k" id="reserve">
+  <div class="sec-head rv">
+    <p class="en">RESERVATION</p>
+    <h2>ご予約</h2>
+  </div>
+  <p class="lead rv">お電話、または下記フォームより承ります。英語でのご案内は事前予約にて対応いたします。</p>
+  <a class="tel rv" href="tel:0369087565">03-6908-7565</a>
+  <p class="hours rv">平日・土 17:00–23:00（L.O.22:00）／日祝 17:00–22:00（L.O.21:00）／月曜定休</p>
+
+  <div class="form rv">
+    <h3>WEB予約</h3>
+    <p class="sub">空席をその場で確認・確定できます</p>
+    <div class="frow">
+      <div><label>ご来店日</label><select><option>2026/6/19（金）</option><option>2026/6/20（土）</option></select></div>
+      <div><label>時間</label><select><option>17:00</option><option>18:00</option><option selected>19:00</option><option>20:00</option></select></div>
+    </div>
+    <div class="frow">
+      <div><label>人数</label><select><option>2名</option><option selected>4名</option><option>6名</option><option>7名以上</option></select></div>
+      <div><label>席</label><select><option>指定なし</option><option>カウンター</option><option>テーブル</option></select></div>
+    </div>
+    <div class="frow">
+      <div class="full"><label>コース（任意）</label><select><option>席のみ予約</option><option>白コース ¥8,800</option><option selected>黒コース ¥12,000</option><option>白か黒 極コース ¥16,500</option></select></div>
+    </div>
+    <div class="frow">
+      <div class="full"><label>お電話番号</label><input type="tel" placeholder="090-0000-0000"></div>
+    </div>
+    <button class="submit" onclick="alert('デモのため送信されません。\n本番では自社予約システム（TableCheck / トレタ等）や「Googleで予約」と連携します。')">空席を確認して予約する</button>
+    <p class="privacy">自社予約のため送客手数料はかかりません ／ Googleで予約とも連携可</p>
+  </div>
+</section>
+
+<!-- ============ アクセス（白） ============ -->
+<section class="sec-w access" id="access">
+  <div class="sec-head rv">
+    <p class="en">ACCESS</p>
+    <h2>店舗情報</h2>
+  </div>
+  <div class="access-grid rv">
+    <table>
+      <tr><th>店名</th><td>黒毛和牛焼肉 白か黒</td></tr>
+      <tr><th>住所</th><td>東京都新宿区西新宿8丁目6−2 野島ビル 1F</td></tr>
+      <tr><th>電話</th><td><a href="tel:0369087565">03-6908-7565</a></td></tr>
+      <tr><th>営業時間</th><td>平日・土 17:00–23:00（L.O.22:00）<br>日祝 17:00–22:00（L.O.21:00）</td></tr>
+      <tr><th>定休日</th><td>月曜日</td></tr>
+      <tr><th>姉妹店</th><td>西新宿駅 徒歩2分（ジョナサン地下1階）</td></tr>
+    </table>
+    <div class="map">
+      <div class="map-fallback">
+        <p>東京都新宿区西新宿8丁目6−2 野島ビル 1F</p>
+        <a class="btn" href="https://www.google.com/maps?q=%E9%BB%92%E6%AF%9B%E5%92%8C%E7%89%9B%E7%84%BC%E8%82%89+%E7%99%BD%E3%81%8B%E9%BB%92+%E8%A5%BF%E6%96%B0%E5%AE%BF" target="_blank" rel="noopener">Googleマップで開く →</a>
+      </div>
+      <iframe src="https://www.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E8%A5%BF%E6%96%B0%E5%AE%BF8%E4%B8%81%E7%9B%AE6-2&z=17&output=embed" loading="lazy" title="地図"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="brand">黒毛和牛焼肉 白か黒</p>
+  <p class="addr">東京都新宿区西新宿8丁目6−2 野島ビル 1F ／ 03-6908-7565</p>
+  <nav class="f-nav">
+    <a href="#concept">白か黒とは</a><a href="#menu">二大名物</a><a href="#course">コース料理</a><a href="#shop">オンラインショップ</a><a href="#access">アクセス</a><a href="#">採用情報</a><a href="#">お知らせ</a><a href="#">お問い合わせ</a>
+  </nav>
+  <div class="sns"><a href="https://www.instagram.com/shirokuro1129/" target="_blank" rel="noopener">INSTAGRAM</a><a href="https://www.facebook.com/yakiniku1129/" target="_blank" rel="noopener">FACEBOOK</a><a href="https://twitter.com/oniku_golf" target="_blank" rel="noopener">X</a></div>
+  <p class="copy">© SHIRO KA KURO. All Rights Reserved.</p>
+</footer>
+
+<div class="sticky-cta" id="stickyCta">
+  <a class="call" href="tel:0369087565">☎ 電話する</a>
+  <a class="web" href="#reserve">WEB予約（空席確認）</a>
+</div>
+
+<script>
+const header=document.getElementById('header');
+const sticky=document.getElementById('stickyCta');
+const onScroll=()=>{
+  const y=window.scrollY;
+  header.classList.toggle('scrolled',y>40);
+  // モバイルは最初から表示、PC幅では非表示(CSSでdisplay:none)
+  sticky.classList.toggle('show',window.innerWidth<900||y>window.innerHeight*.6);
+};
+window.addEventListener('scroll',onScroll,{passive:true});
+onScroll();
+
+const menuBtn=document.getElementById('menuBtn');
+menuBtn.addEventListener('click',()=>document.body.classList.toggle('menu-open'));
+document.querySelectorAll('#drawer a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu-open')));
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// VSバッジを白黒の境界に追従させる
+const vsWrap=document.querySelector('.vs-wrap');
+const vsKa=document.querySelector('.vs-ka');
+const placeKa=()=>{
+  if(window.innerWidth>=900){vsKa.style.top='50%';vsKa.style.left='50%'}
+  else{const w=vsWrap.querySelector('.vs-side.w');vsKa.style.top=w.offsetTop+w.offsetHeight+'px';vsKa.style.left='50%'}
+};
+window.addEventListener('resize',placeKa);
+window.addEventListener('load',placeKa);
+placeKa();
+
+// Instagram公式埋め込み（embed.js）— 表示領域に入ってから読み込む
+const igSec=document.getElementById('instagram');
+const igIo=new IntersectionObserver((es,obs)=>{
+  if(!es.some(e=>e.isIntersecting))return;
+  obs.disconnect();
+  const s=document.createElement('script');
+  s.async=true;s.src='https://www.instagram.com/embed.js';
+  document.body.appendChild(s);
+},{rootMargin:'600px'});
+igIo.observe(igSec);
+</script>
+</body>
+</html>
